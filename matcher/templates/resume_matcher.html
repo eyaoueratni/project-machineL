@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Matcher</title>
+</head>
+<body>
+    <h1>Resume Matcher</h1>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="job_description">Job Description:</label>
+        <textarea id="job_description" name="job_description" rows="4" required></textarea>
+
+        <label for="resumes">Upload Resumes:</label>
+        <input type="file" id="resumes" name="resumes" accept="application/pdf" multiple required>
+        
+
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if message %}
+        <p>{{ message }}</p>
+        {% if top_resumes %}
+            <ul>
+                {% for resume, score in top_resumes %}
+                    <li>{{ resume }} - Similarity: {{ score }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
